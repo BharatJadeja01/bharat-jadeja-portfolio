@@ -555,9 +555,12 @@ if (!calm && window.gsap && window.ScrollTrigger) {
 
   // 4. Plan: the card grows to full size like a screen being pulled closer, the price counts up
   gsap.fromTo('.sheet', { scale: .84, y: 90, borderRadius: small ? 40 : 110 }, { scale: 1, y: 0, borderRadius: small ? 28 : 60, ease: 'none', scrollTrigger: { trigger: '.plan', start: 'top bottom', end: 'top 15%', scrub: 1 } });
+  // it starts at $0 and counts the moment the number itself comes into view, so nobody sees $700 jump back to 0;
+  // it resets only once the number is off screen again (scrolled back above it), then counts again next time
   const price = $('.price b'), cash = { v: 0 };
+  price.textContent = '$0';
   gsap.to(cash, { v: 700, duration: 1.6, ease: 'power3.out', onUpdate: () => price.textContent = '$' + Math.round(cash.v),
-    scrollTrigger: { trigger: '.sheet', start: 'top 65%', toggleActions: 'play none none reset' } });
+    scrollTrigger: { trigger: price, start: 'top bottom', toggleActions: 'play none none reset' } });
   gsap.from('.gets li, .plan dl > *', { y: 40, opacity: 0, stagger: .06, ease: 'power2.out', scrollTrigger: { trigger: '.gets', start: 'top 92%', end: 'top 60%', scrub: 1 } });
 
   // 5. Slate: the giant letters drift at different depths, the clapperboard swings in
