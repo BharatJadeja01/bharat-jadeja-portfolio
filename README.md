@@ -1,13 +1,13 @@
 <div align="center">
 
-<a href="https://bharatjadeja01.github.io/bharat-jadeja-portfolio/"><img src="video/intro-thumbnail-web.jpg" alt="Bharat Jadeja: I make people stop scrolling" width="100%"></a>
+<a href="https://bharatjadeja.pages.dev/"><img src="video/intro-thumbnail-web.jpg" alt="Bharat Jadeja: I make people stop scrolling" width="100%"></a>
 
 # Bharat Jadeja
 ### YouTube video editor & motion designer
 
 **128.4M+ views** · **21 channels** · **up to 8.16M subscribers**
 
-[**▶ Watch my intro & see the work**](https://bharatjadeja01.github.io/bharat-jadeja-portfolio/)
+[**▶ Watch my intro & see the work**](https://bharatjadeja.pages.dev/)
 
 </div>
 

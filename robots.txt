@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bharatjadeja01.github.io/bharat-jadeja-portfolio/sitemap.xml
+Sitemap: https://bharatjadeja.pages.dev/sitemap.xml
 
