@@ -189,6 +189,9 @@ $('.shots').innerHTML = `<img src="${INTRO_POSTER}" alt="" width="1280" height="
   + (calm ? '' : `<video src="${INTRO_LOOP}" muted loop playsinline preload="metadata" width="1280" height="720"></video>`); // the silent loop, shown on hover
 {
   const tile = $('#intro'), v = $('.shots video');
+  let release = 0;
+  tile.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(release); tile.classList.add('hold'); } });
+  tile.addEventListener('pointerleave', () => { release = setTimeout(() => tile.classList.remove('hold'), 350); }); // starts moving again once the loop has faded out
   if (v && matchMedia('(hover: hover)').matches) {
     tile.addEventListener('pointerenter', () => { v.play().then(() => tile.classList.add('live')).catch(() => {}); });
     tile.addEventListener('pointerleave', () => { tile.classList.remove('live'); setTimeout(() => { if (!tile.classList.contains('live')) v.pause(); }, 300); });
@@ -198,8 +201,12 @@ $('.pics').innerHTML = PROJECTS.slice(0, 3).map(p => pic(p)).join('');
 const box = $('#name'), w1 = $('.w1'), w2 = $('.w2'), shot = $('#intro');
 let W = 0, n1 = 1, n2 = 1, share = .5, gap = 0, aim = .5, held = 0, beat = 0;
 const measure = () => { W = box.clientWidth; n1 = w1.offsetWidth; n2 = w2.offsetWidth; gap = shot.offsetHeight * 16 / 9 / W; };
-new ResizeObserver(() => { measure(); place(); }).observe(box);
+// re-measure whenever the box or either word changes size (e.g. when the web font finishes loading),
+// so the words never overlap the tile or leave a gap beside it
+const nameFit = new ResizeObserver(() => { measure(); place(); });
+[box, w1, w2].forEach(el => nameFit.observe(el));
 document.fonts.ready.then(() => { measure(); place(); });
+document.fonts.addEventListener?.('loadingdone', () => { measure(); place(); });
 function place() {
   const g = gap * W, pad = W * .012, free = W - g - pad * 2, a = free * share;
   w1.style.transform = `scaleX(${a / n1})`;
@@ -213,7 +220,13 @@ if (!calm) {
     beat++;
     if (performance.now() - held > 2500) { aim = (W < 660 ? [.5, .45, .54, .48] : [.5, .3, .66, .42])[beat % 4]; }
   }, 1700);
-  $('.hero').addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !shot.matches(':hover')) { held = performance.now(); aim = clamp(.82 - e.clientX / innerWidth * .64, .22, .76); } }, { passive: true });
+  // the tile glides towards the mouse (like a playhead you can catch), and holds still while the mouse is on it
+  $('.hero').addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || shot.classList.contains('hold')) return;
+    held = performance.now();
+    const g = gap * W, pad = W * .012, free = W - g - pad * 2, x = e.clientX - box.getBoundingClientRect().left;
+    aim = clamp((x - pad - g / 2) / free, .22, .76);
+  }, { passive: true });
 }
 
 /* ---------- one frame loop ---------- */
@@ -224,7 +237,8 @@ function frame(t) {
   const at = tones.findLast(s => s.getBoundingClientRect().top <= 40);
   top_.classList.toggle('light', !at || at.dataset.tone === 'light');
   if (!calm) {
-    if (scrollY < innerHeight && W && Math.abs(aim - share) > .0008) { share += (aim - share) * .07; place(); }
+    // the name holds completely still while the mouse is on the tile, so the playing loop never slides under the cursor
+    if (scrollY < innerHeight && W && !shot.classList.contains('hold') && Math.abs(aim - share) > .0008) { share += (aim - share) * .07; place(); }
     const r = kit.getBoundingClientRect();
     if (r.top < innerHeight && r.bottom > 0) {
       mx += (tx - mx) * .07; my += (ty - my) * .07;
