@@ -1,10 +1,8 @@
 // ---------------------------------------------------------------
 // EDIT HERE. INTRO is your own intro video, hosted with the site.
-// INTRO_POSTER is the thumbnail on the hero tile and in the player;
-// INTRO_LOOP plays silently over it while the mouse is on the tile.
+// INTRO_POSTER is the thumbnail on the hero tile and in the player.
 // ---------------------------------------------------------------
 const INTRO = 'video/intro.mp4';
-const INTRO_LOOP = 'video/intro-loop.mp4';
 const INTRO_POSTER = 'video/intro-thumbnail-web.jpg';
 // PROOF: the numbers on the line under the hero (views, clients, biggest client's subscribers)
 const PROOF = { views: '128.4M+', clients: '21', subscribers: '3.06M' };
@@ -185,17 +183,11 @@ document.querySelectorAll('[data-strip]').forEach(s => {
   new ResizeObserver(mark).observe(track); mark();
 }
 /* ---------- hero name: the two words stretch around the intro tile ---------- */
-$('.shots').innerHTML = `<img src="${INTRO_POSTER}" alt="" width="1280" height="720">` // the thumbnail
-  + (calm ? '' : `<video src="${INTRO_LOOP}" muted loop playsinline preload="metadata" width="1280" height="720"></video>`); // the silent loop, shown on hover
-{
-  const tile = $('#intro'), v = $('.shots video');
-  let release = 0;
-  tile.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(release); tile.classList.add('hold'); } });
-  tile.addEventListener('pointerleave', () => { release = setTimeout(() => tile.classList.remove('hold'), 350); }); // starts moving again once the loop has faded out
-  if (v && matchMedia('(hover: hover)').matches) {
-    tile.addEventListener('pointerenter', () => { v.play().then(() => tile.classList.add('live')).catch(() => {}); });
-    tile.addEventListener('pointerleave', () => { tile.classList.remove('live'); setTimeout(() => { if (!tile.classList.contains('live')) v.pause(); }, 300); });
-  }
+$('.shots').innerHTML = `<img src="${INTRO_POSTER}" alt="" width="1280" height="720">`; // the thumbnail
+{ // the tile stays exactly where it is while the mouse is on it
+  const tile = $('#intro');
+  tile.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') tile.classList.add('hold'); });
+  tile.addEventListener('pointerleave', () => tile.classList.remove('hold'));
 }
 $('.pics').innerHTML = PROJECTS.slice(0, 3).map(p => pic(p)).join('');
 const box = $('#name'), w1 = $('.w1'), w2 = $('.w2'), shot = $('#intro');
@@ -396,7 +388,7 @@ function embed(p) {
   return f;
 }
 const player = $('#player');
-const play = p => { player.classList.toggle('tall', !!p.tall); $('#frame').replaceChildren(embed(p)); player.showModal(); lenis?.stop(); $('#intro').classList.remove('live'); $('.shots video')?.pause(); };
+const play = p => { player.classList.toggle('tall', !!p.tall); $('#frame').replaceChildren(embed(p)); player.showModal(); lenis?.stop(); };
 const watch = i => play(PROJECTS[i]);
 player.addEventListener('close', () => { $('#frame').replaceChildren(); lenis?.start(); });
 player.addEventListener('click', e => { if (e.target === player) player.close(); });
