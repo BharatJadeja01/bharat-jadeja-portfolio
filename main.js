@@ -6,7 +6,9 @@
 const INTRO = 'video/intro.mp4';
 const INTRO_LOOP = 'video/intro-loop.mp4';
 const INTRO_POSTER = 'video/intro-thumbnail-web.jpg';
-const LINKEDIN = 'https://www.linkedin.com/in/bharat-jadeja/';
+// PROOF: the numbers on the line under the hero (views, clients, biggest client's subscribers)
+const PROOF = { views: '128.4M+', clients: '21', subscribers: '3.06M' };
+const LINKEDIN ='https://www.linkedin.com/in/bharat-jadeja/';
 // Discord: when the server link is ready, add a Discord icon to the header
 // SELECTED WORK: only your 6 main videos. img = file in assets/work, yt = YouTube id.
 const PROJECTS = [
@@ -597,13 +599,43 @@ if (!calm && window.gsap && window.ScrollTrigger) {
 }
 
 
-// proof line: worked out from the videos listed above, so it stays true as you add work
+// proof line: your own totals, set in PROOF at the top of this file
 {
-  const vids = [...LONG, ...SHORTS, ...PODS];
-  const views = vids.reduce((t, p) => t + (p.views ? big(p.views) : 0), 0);
-  const chans = new Set([...PROJECTS, ...vids].map(p => p.channel)).size;
-  const top = [...PROJECTS, ...vids].filter(p => /subscribers/.test(p.subs || '')).sort((x, y) => big(y.subs) - big(x.subs))[0].subs.replace(' subscribers', '');
-  const short = n => n >= 1e6 ? `${Math.floor(n / 1e5) / 10}M` : `${Math.floor(n / 1e3)}K`;
   const el = $('#proof');
-  if (el) el.innerHTML = `<span><b>${short(views)}+</b> views</span><span><b>${chans}</b> channels</span><span>up to <b>${top}</b> subscribers</span>`;
+  if (el) el.innerHTML = `<span><b>${PROOF.views}</b> views</span><span><b>${PROOF.clients}</b> clients</span><span>up to <b>${PROOF.subscribers}</b> subscribers</span>`;
+}
+/* ---------- cursor: a red dot that sits on the pointer and a ring that trails it.
+   The ring grows on links and buttons, turns into a red "Play" badge on videos and "Drag" on the sideways rows.
+   Only with a mouse (not touch) and not when the visitor asks for less motion; the normal cursor comes back in the video player. ---------- */
+if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const root = document.documentElement, dot = document.createElement('div'), ring = document.createElement('div'), word = document.createElement('b');
+  dot.className = 'cur'; ring.className = 'ring'; ring.append(word); document.body.append(dot, ring);
+  root.classList.add('has-cur');
+  let mx = -100, my = -100, rx = -100, ry = -100, raf = 0;
+  const PLAY = '.clip, #intro, #watch, #cards button, #reel', DRAG = '.row', LINK = 'a, button, [role="button"], label, summary, .pill';
+  const set = (cls, text) => { root.classList.remove('cur-link', 'cur-play', 'cur-drag'); if (cls) root.classList.add(cls); if (text) word.textContent = text; };
+  const tick = () => {
+    rx += (mx - rx) * .2; ry += (my - ry) * .2;
+    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+    raf = Math.abs(mx - rx) + Math.abs(my - ry) > .1 ? requestAnimationFrame(tick) : 0;
+  };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    if (!root.classList.contains('cur-on')) { rx = mx; ry = my; root.classList.add('cur-on'); }
+    if (!raf) raf = requestAnimationFrame(tick);
+    const t = e.target.closest?.(`${PLAY}, ${DRAG}, ${LINK}`);
+    if (!t) set();
+    else if (t.matches(PLAY)) set('cur-play', 'Play');
+    else if (t.matches(LINK)) set('cur-link');
+    else set('cur-drag', 'Drag');
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => root.classList.remove('cur-on'));
+  addEventListener('blur', () => root.classList.remove('cur-on'));
+  addEventListener('pointerdown', () => root.classList.add('cur-down'));
+  addEventListener('pointerup', () => root.classList.remove('cur-down'));
+  // the player sits above everything, so the page cursor hides while it is open
+  player.addEventListener('close', () => set());
+  new MutationObserver(() => root.classList.toggle('cur-off', player.open)).observe(player, { attributes: true, attributeFilter: ['open'] });
 }

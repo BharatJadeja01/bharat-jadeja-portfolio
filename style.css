@@ -353,3 +353,19 @@ body { overflow-x: clip; }
 .ln-mask, .ch-mask { padding-block: .08em .24em; margin-block: -.08em -.24em; }
 .proof b { line-height: 1; }
 .sign { padding-bottom: .24em; margin-bottom: -.24em; }
+
+/* ---------- cursor: a red dot, and a ring that trails it (mouse only, see main.js) ---------- */
+.has-cur, .has-cur * { cursor: none !important; }
+.has-cur input, .has-cur textarea, .has-cur dialog[open], .has-cur dialog[open] * { cursor: auto !important; }
+.cur, .ring { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity .25s; }
+.cur { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--red); transition: opacity .25s, scale .25s var(--ease); }
+.ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1.5px solid #fff; mix-blend-mode: difference; display: grid; place-items: center;
+  transition: opacity .25s, width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background .35s var(--ease), border-color .35s, scale .25s var(--ease); }
+.ring b { font: 600 13px/1 "Host Grotesk", system-ui, sans-serif; letter-spacing: .02em; color: #fff; opacity: 0; scale: .6; transition: opacity .2s, scale .35s var(--ease); white-space: nowrap; }
+.cur-on .cur, .cur-on .ring { opacity: 1; }
+.cur-link .ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: #fff; }
+.cur-link .cur, .cur-play .cur, .cur-drag .cur { scale: 0; }
+.cur-play .ring, .cur-drag .ring { width: 86px; height: 86px; margin: -43px 0 0 -43px; background: var(--red); border-color: var(--red); mix-blend-mode: normal; }
+.cur-play .ring b, .cur-drag .ring b { opacity: 1; scale: 1; }
+.cur-down .ring { scale: .82; }
+.cur-off .cur, .cur-off .ring { opacity: 0 !important; }
