@@ -35,8 +35,14 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c41f30'/><path d='M12 9l11 7-11 7z' fill='%23f5f5f9'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Host+Grotesk:wght@500;600&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<!-- fonts load without holding up the first paint (they already swap in when ready) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Host+Grotesk:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Host+Grotesk:wght@500;600&display=swap"></noscript>
 <link rel="stylesheet" href="style.css">
+<!-- the first pictures you see: fetched straight away instead of waiting for main.js to add them -->
+<link rel="preload" as="image" href="assets/board/nate-herk.webp" fetchpriority="high">
+<link rel="preload" as="image" href="video/intro-thumbnail-web.jpg">
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
@@ -78,7 +84,7 @@
   <article><h3>Long form</h3><p>Documentaries and YouTube videos, paced so nobody reaches for the back button.</p><div class="strip row" data-strip="long"></div><div class="turn"><button type="button" class="arrow" aria-label="Previous long videos">&larr;</button><button type="button" class="arrow" aria-label="More long videos">&rarr;</button></div></article>
   <article><h3>Shorts &amp; Reels</h3><p>A hook in the first second, captions that hit, and a reason to watch twice.</p><div class="strip row" data-strip="short"></div><div class="turn"><button type="button" class="arrow" aria-label="Previous shorts">&larr;</button><button type="button" class="arrow" aria-label="More shorts">&rarr;</button></div></article>
   <article><h3>Podcasts</h3><p>Multicam edits with clean sound, plus the clips to promote them.</p><div class="strip" data-strip="pod"></div></article>
-  <article><h3>Motion &amp; thumbnails</h3><p>Titles, charts and AI-assisted shots, with a thumbnail that earns the click.</p><div class="strip" data-strip="motion"></div></article>
+  <article><h3>Motion &amp; thumbnails</h3><p>Titles, charts and AI-assisted shots, with a thumbnail that earns the click.</p><div class="strip" data-strip="motion" tabindex="0" role="region" aria-label="Motion and thumbnail examples"></div></article>
 </section>
 
 <section class="plan" id="plan" data-tone="dark" aria-labelledby="plan-h">
@@ -86,7 +92,7 @@
     <div class="price"><h2 id="plan-h">One month of<br>video editing</h2><p><b>$700</b><span>per month</span></p></div>
     <div class="month" aria-hidden="true"><div class="long"></div><div class="brief"></div><u></u></div>
     <ul class="gets"><li>4 long form videos</li><li>Thumbnails included</li><li>5 shorts</li></ul>
-    <dl><div><dt>48&ndash;72h</dt><dd>to your first draft</dd></div><div><dt>2</dt><dd>revisions free</dd></div><div><dt>1:1</dt><dd>you work with me directly</dd></div><a class="pill" href="#contact">Book your month</a></dl>
+    <div class="terms"><dl><div><dt>48&ndash;72h</dt><dd>to your first draft</dd></div><div><dt>2</dt><dd>revisions free</dd></div><div><dt>1:1</dt><dd>you work with me directly</dd></div></dl><a class="pill" href="#contact">Book your month</a></div>
   </div>
 </section>
 <section class="slate" id="slate" data-tone="dark">
@@ -115,7 +121,7 @@
 </section>
 
 <section class="about" id="about" data-tone="light">
-  <div class="shot"><img class="late" src="assets/room2.webp" width="2560" height="1440" alt="Anime scene of a young editor at a desk with two screens, late at night" loading="lazy"></div>
+  <div class="shot"><img class="late" src="assets/room2.webp" srcset="assets/room2-1280.webp 1280w, assets/room2.webp 2560w" sizes="auto, 100vw" width="2560" height="1440" alt="Anime scene of a young editor at a desk with two screens, late at night" loading="lazy"></div>
   <div class="lead"><h2><span>A good edit</span><span>feels short</span></h2><p class="words">even when the video isn't</p></div>
   <div class="why">
     <p class="words">Channels work with me for my</p>
