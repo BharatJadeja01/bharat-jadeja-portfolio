@@ -4,8 +4,9 @@
 // ---------------------------------------------------------------
 const INTRO = 'video/intro.mp4';
 const INTRO_POSTER = 'video/intro-thumbnail-web.jpg';
-// PROOF: the numbers on the line under the hero (views, clients, biggest client's subscribers)
-const PROOF = { views: '128.4M+', clients: '21', subscribers: '3.06M' };
+// PROOF: the numbers on the line under the hero (views, channels, biggest channel's subscribers).
+// They match the numbers in the intro video, so keep the two the same.
+const PROOF = { views: '128.4M+', channels: '21', subscribers: '8.16M' };
 const LINKEDIN ='https://www.linkedin.com/in/bharat-jadeja/';
 // Discord: when the server link is ready, add a Discord icon to the header
 // SELECTED WORK: only your 6 main videos. img = file in assets/work, yt = YouTube id.
@@ -608,7 +609,7 @@ if (!calm && window.gsap && window.ScrollTrigger) {
 // proof line: your own totals, set in PROOF at the top of this file
 {
   const el = $('#proof');
-  if (el) el.innerHTML = `<span><b>${PROOF.views}</b> views</span><span><b>${PROOF.clients}</b> clients</span><span>up to <b>${PROOF.subscribers}</b> subscribers</span>`;
+  if (el) el.innerHTML = `<span><b>${PROOF.views}</b> views</span><span><b>${PROOF.channels}</b> channels</span><span>up to <b>${PROOF.subscribers}</b> subscribers</span>`;
 }
 /* ---------- cursor: a red dot that sits on the pointer and a ring that trails it.
    The ring grows on links and buttons, turns into a red "Play" badge on videos and "Drag" on the sideways rows.
